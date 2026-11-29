@@ -22,7 +22,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Scan free public opportunity feeds
+      - name: Scan public feeds and search the web
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
         run: python scripts/discover.py
       - name: Publish updated dashboard feed
         run: |
