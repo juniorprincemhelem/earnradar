@@ -2,7 +2,7 @@
 """Daily opportunity discovery from public feeds and Tavily web search."""
 import json, os, re, urllib.request
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path\nfrom urllib.parse import urlparse
 
 SOURCES = [
     ("Remote OK", "https://remoteok.com/api", "https://remoteok.com"),
