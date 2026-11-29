@@ -31,6 +31,22 @@ OPPORTUNITY_TERMS = [
     "paid", "salary", "bounty", "campaign", "creator program", "opportunity",
     "vacancy", "opening", "recruit", "compensation"
 ]
+# Reject explicit pay-to-work / pay-to-withdraw patterns. This is a basic
+# text filter, not a guarantee that an employer or listing is legitimate.
+SCAM_PATTERNS = [
+    r"pay (?:a |an )?(?:registration|application|processing|activation|training) fee",
+    r"upfront fee", r"deposit to (?:start|work|unlock|withdraw)",
+    r"pay to (?:apply|get hired|unlock|withdraw|release)",
+    r"fee to (?:apply|start|withdraw|receive)",
+    r"buy (?:our |the )?(?:course|starter kit|training package) to (?:work|apply|get hired)",
+    r"send (?:us )?(?:your )?(?:seed phrase|recovery phrase|private key)",
+    r"guaranteed (?:daily|weekly|monthly) returns",
+    r"investment required to (?:work|earn|get hired)",
+]
+def looks_like_scam(text_value):
+    value = re.sub(r"\\s+", " ", text_value.lower())
+    return any(re.search(pattern, value) for pattern in SCAM_PATTERNS)
+
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent":"EarnRadar/1.0 (daily public-feed reader)"})
@@ -66,6 +82,7 @@ def norm(raw, source, base):
     desc = text(raw.get("description") or raw.get("excerpt") or raw.get("summary"))
     location = text(raw.get("location") or raw.get("candidate_required_location") or raw.get("locationRestriction") or raw.get("region"))
     if not title or not url or not url.startswith("http"): return None
+    if looks_like_scam(title + " " + company + " " + desc): return None
     matches = categories_for(title)
     if not matches: return None
     loc = location.lower()
@@ -84,6 +101,7 @@ def norm(raw, source, base):
         "eligibility": "Nigeria / Africa / worldwide" if any(w in loc for w in ["worldwide", "global", "anywhere", "all countries", "africa", "nigeria", "emea"]) else "Not specified — verify Nigeria eligibility",
         "salary": text(salary), "published": text(date),
         "categories": matches, "rewardType": "Cash / salary (verify listing)",
+        "screening": "Basic scam-pattern filter passed — still verify employer and terms",
         "description": re.sub(r"<[^>]+>", " ", desc)[:500].strip(),
         "discoveredAt": datetime.now(timezone.utc).isoformat()
     }
@@ -95,6 +113,7 @@ def norm_search_result(result, query):
     combined = title + " " + desc
     matches = categories_for(combined)
     if not title or not url.startswith("http") or not matches: return None
+    if looks_like_scam(combined): return None
     if not any(term in combined.lower() for term in OPPORTUNITY_TERMS): return None
     domain = re.sub(r"^www\.", "", urlparse(url).netloc)
     return {
@@ -105,6 +124,7 @@ def norm_search_result(result, query):
         "eligibility": "Not specified — verify Nigeria eligibility",
         "salary": "", "published": text(result.get("published_date")),
         "categories": matches, "rewardType": "Opportunity lead — verify payment",
+        "screening": "Basic scam-pattern filter passed — still verify employer and terms",
         "description": (desc[:500] or "Found through a targeted web search.") + " Search: " + query,
         "discoveredAt": datetime.now(timezone.utc).isoformat()
     }
