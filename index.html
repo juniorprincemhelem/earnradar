@@ -24,7 +24,7 @@
 <section class="stats"><div class="stat"><span>Confirmed cash earned</span><strong id="earned">$0</strong><small>Only items marked Paid</small></div><div class="stat"><span>In progress</span><strong id="progress">0</strong><small>Work underway</small></div><div class="stat"><span>Pipeline</span><strong id="count">0</strong><small>Unfinished opportunities</small></div><div class="stat"><span>Monthly target</span><strong id="target">$200</strong><small>Change your goal below</small></div></section>
 
 <section class="discover">
-  <div class="discover-head"><div><div class="eyebrow">AUTOMATIC DAILY DISCOVERY</div><h3 style="margin:4px 0">Fresh opportunities for your skills</h3><small id="feedUpdated">Loading latest feed…</small></div><button class="btn alt sm" id="refreshFeed" onclick="loadDiscover(true)">↻ Refresh</button></div>
+  <div class="discover-head"><div><div class="eyebrow">AUTOMATIC DAILY DISCOVERY</div><h3 style="margin:4px 0">Fresh opportunities for your skills</h3><small id="feedUpdated">Loading latest feed…</small></div><div class="actions"><select class="field" id="eligibilityFilter" onchange="renderDiscover()" style="min-width:175px"><option value="all">All opportunities</option><option value="likely">Likely accepts Nigeria</option><option value="check">Needs eligibility check</option></select><button class="btn alt sm" id="refreshFeed" onclick="loadDiscover(true)">↻ Refresh</button></div></div>
   <div id="discoverList" class="discover-list"><div class="empty">Checking public opportunity sources…</div></div>
   <div class="note">Daily scan · Remote roles from public feeds · Always verify country eligibility, payment and employer before applying. Listings link to their original source.</div>
 </section>
@@ -47,19 +47,29 @@ function editGoal(){let v=prompt('Monthly cash earnings target in USD:',goal);if
 function exportData(){let blob=new Blob([JSON.stringify({items,goal},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='earnradar-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.items))throw Error();items=d.items;goal=Number(d.goal||200);localStorage.setItem(GOAL,goal);persist();notify('Backup imported')}catch{alert('That backup file is not valid.')}};r.readAsText(f);e.target.value=''}
 
+function renderDiscover(){
+  const box=$('discoverList'),rows=window.earnRadarFeed||[],filter=$('eligibilityFilter')?.value||'all';
+  const likely=rows.filter(x=>x.eligibilityStatus==='Likely eligible').length;
+  const checked=rows.length-likely;
+  const selected=rows.filter(x=>filter==='all'||(filter==='likely'&&x.eligibilityStatus==='Likely eligible')||(filter==='check'&&x.eligibilityStatus!=='Likely eligible'));
+  selected.sort((a,b)=>(a.eligibilityStatus==='Likely eligible'?0:1)-(b.eligibilityStatus==='Likely eligible'?0:1));
+  if(!selected.length){box.innerHTML='<div class="empty">No opportunities in this eligibility group yet. Try another filter.</div>';return;}
+  box.innerHTML=selected.slice(0,30).map(x=>'<article class="discover-card"><h4>'+esc(x.title)+'</h4><div class="discover-meta">'+esc(x.company)+' · '+esc(x.source)+' · '+esc(x.location)+' · '+esc(x.eligibility||'Eligibility not confirmed')+'</div><span class="discover-badge" style="'+(x.eligibilityStatus==='Likely eligible'?'':'background:#3b3020;color:var(--yellow)')+'">'+(x.eligibilityStatus==='Likely eligible'?'Likely accepts Nigeria':'Check Nigeria eligibility')+'</span>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'<small style="display:block;color:var(--yellow);margin-top:6px">'+esc(x.screening||'Unverified lead — check employer and payment terms')+'</small>'+(x.categories||[]).map(c=>'<span class="discover-badge">'+esc(c)+'</span>').join('')+(x.salary?'<p>Pay: '+esc(x.salary)+'</p>':'')+'<div class="actions"><a class="btn sm" href="'+esc(x.url)+'" target="_blank" rel="noopener">View opportunity ↗</a><button class="btn alt sm" onclick="saveDiscovered('+JSON.stringify(x.id)+')">Save to tracker</button></div><small>Source: '+esc(x.source)+'</small></article>').join('');
+}
 async function loadDiscover(manual=false){
-  const box=$('discoverList'),label=$('feedUpdated'),btn=$('refreshFeed');
+  const label=$('feedUpdated'),btn=$('refreshFeed');
   if(manual){btn.disabled=true;btn.textContent='Checking…';}
   try{
     const res=await fetch('https://raw.githubusercontent.com/juniorprincemhelem/earnradar/main/opportunities.json?ts='+Date.now(),{cache:'no-store'});
     if(!res.ok)throw Error('Feed is not published yet');
-    const data=await res.json(),rows=data.opportunities||[];
-    window.earnRadarFeed=rows;
-    label.textContent='Last daily scan: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString():'Not yet run')+' · '+rows.length+' matches';
-    if(!rows.length){box.innerHTML='<div class="empty">No matching listings yet. The daily scan will fill this feed when it finds relevant openings.</div>';return;}
-    box.innerHTML=rows.slice(0,30).map(x=>'<article class="discover-card"><h4>'+esc(x.title)+'</h4><div class="discover-meta">'+esc(x.company)+' · '+esc(x.source)+' · '+esc(x.location)+' · '+esc(x.eligibility||'Eligibility not confirmed')+'</div>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'<small style="display:block;color:var(--yellow);margin-top:6px">'+esc(x.screening||'Unverified lead — check employer and payment terms')+'</small>'+(x.categories||[]).map(c=>'<span class="discover-badge">'+esc(c)+'</span>').join('')+(x.salary?'<p>Pay: '+esc(x.salary)+'</p>':'')+'<div class="actions"><a class="btn sm" href="'+esc(x.url)+'" target="_blank" rel="noopener">View opportunity ↗</a><button class="btn alt sm" onclick="saveDiscovered('+JSON.stringify(x.id)+')">Save to tracker</button></div><small>Source: '+esc(x.source)+'</small></article>').join('');
+    const data=await res.json();
+    window.earnRadarFeed=data.opportunities||[];
+    const rows=window.earnRadarFeed;
+    const likely=rows.filter(x=>x.eligibilityStatus==='Likely eligible').length;
+    label.textContent='Last daily scan: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString():'Not yet run')+' · '+rows.length+' matches · '+likely+' likely Nigeria-eligible · '+(rows.length-likely)+' need checking';
     if(data.sourceErrors?.length)label.textContent+=' · '+data.sourceErrors.length+' source(s) temporarily unavailable';
-  }catch(e){label.textContent='Feed unavailable: '+e.message;box.innerHTML='<div class="empty">Could not load the daily feed. Try Refresh later.</div>';}
+    renderDiscover();
+  }catch(e){label.textContent='Feed unavailable: '+e.message;$('discoverList').innerHTML='<div class="empty">Could not load the daily feed. Try Refresh later.</div>';}
   finally{if(manual){btn.disabled=false;btn.textContent='↻ Refresh';}}
 }
 function saveDiscovered(id){
