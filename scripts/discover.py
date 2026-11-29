@@ -9,21 +9,13 @@ SOURCES = [
     ("Jobicy", "https://jobicy.com/api/v2/remote-jobs?count=50", "https://jobicy.com"),
     ("Himalayas", "https://himalayas.app/jobs/api", "https://himalayas.app/jobs"),
 ]
-KEYWORDS = [
-    "video editor", "video editing", "motion designer", "motion graphics",
-    "graphic designer", "graphic design", "illustrator", "brand designer",
-    "social media", "content creator", "content writer", "copywriter",
-    "creative writer", "writer", "editor", "marketing", "community manager",
-    "ai trainer", "prompt engineer", "generative ai", "web3", "crypto",
-    "blockchain", "creator", "ugc", "youtube", "tiktok", "short form"
-]
 SKILLS = {
-    "Video editing": ["video editor", "video editing", "motion designer", "motion graphics", "youtube", "tiktok", "short form"],
-    "Graphic design": ["graphic designer", "graphic design", "illustrator", "brand designer"],
-    "AI content": ["ai trainer", "prompt engineer", "generative ai", "ugc", "content creator"],
-    "Writing": ["content writer", "copywriter", "creative writer", "writer", "editor"],
-    "Marketing / community": ["social media", "marketing", "community manager", "creator"],
-    "Web3": ["web3", "crypto", "blockchain"],
+    "Video editing": ["video editor", "video editing", "motion designer", "motion graphics", "youtube editor", "tiktok editor", "short form editor"],
+    "Graphic design": ["graphic designer", "graphic design", "illustrator", "brand designer", "visual designer"],
+    "AI content": ["ai trainer", "prompt engineer", "ai content", "generative ai", "ugc creator"],
+    "Writing": ["content writer", "copywriter", "technical writer", "scriptwriter", "blog writer"],
+    "Marketing / community": ["social media manager", "social media specialist", "community manager", "influencer marketing", "creator partnerships"],
+    "Web3": ["web3", "crypto", "blockchain", "solana"],
 }
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent":"EarnRadar/1.0 (daily public-feed reader)"})
@@ -39,7 +31,7 @@ def norm(raw, source, base):
     desc = text(raw.get("description") or raw.get("excerpt") or raw.get("summary"))
     tags = text(raw.get("tags") or raw.get("skills") or raw.get("category"))
     location = text(raw.get("location") or raw.get("candidate_required_location") or raw.get("locationRestriction") or raw.get("region"))
-    combined = " ".join([title, tags]).lower()
+    combined = title.lower()
     if not title or not url or not url.startswith("http"): return None
     matches = [label for label, words in SKILLS.items() if any(w in combined for w in words)]
     if not matches: return None
