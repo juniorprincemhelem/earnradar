@@ -78,6 +78,14 @@ def categories_for(value):
 def nigeria_eligibility(value):
     """Classify explicit geographic signals; remote alone is not enough."""
     value = re.sub(r"\s+", " ", value.lower())
+    negative = [
+        r"\bnot (?:open|available|eligible|hiring|accepting) in nigeria\b",
+        r"\bnigeria (?:is )?not (?:eligible|supported|accepted)\b",
+        r"\bexcluding nigeria\b", r"\bexcept nigeria\b",
+        r"\bno applicants from nigeria\b", r"\bcannot hire in nigeria\b"
+    ]
+    if any(re.search(pattern, value) for pattern in negative):
+        return "Not eligible"
     positive = [r"\bnigeria\b", r"\bafrica(n)?\b", r"\bworldwide\b", r"\bany country\b", r"\banywhere in the world\b", r"\bwork from anywhere\b", r"\bglobally remote\b", r"\ball countries\b"]
     if any(re.search(pattern, value) for pattern in positive):
         return "Likely eligible"
