@@ -57,7 +57,7 @@ async function loadDiscover(manual=false){
     window.earnRadarFeed=rows;
     label.textContent='Last daily scan: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString():'Not yet run')+' · '+rows.length+' matches';
     if(!rows.length){box.innerHTML='<div class="empty">No matching listings yet. The daily scan will fill this feed when it finds relevant openings.</div>';return;}
-    box.innerHTML=rows.slice(0,30).map(x=>'<article class="discover-card"><h4>'+esc(x.title)+'</h4><div class="discover-meta">'+esc(x.company)+' · '+esc(x.source)+' · '+esc(x.location)+'</div>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+(x.categories||[]).map(c=>'<span class="discover-badge">'+esc(c)+'</span>').join('')+(x.salary?'<p>Pay: '+esc(x.salary)+'</p>':'')+'<div class="actions"><a class="btn sm" href="'+esc(x.url)+'" target="_blank" rel="noopener">View opportunity ↗</a><button class="btn alt sm" onclick="saveDiscovered(\''+esc(x.id)+'\')">Save to tracker</button></div><small>Source: '+esc(x.source)+'</small></article>').join('');
+    box.innerHTML=rows.slice(0,30).map(x=>'<article class="discover-card"><h4>'+esc(x.title)+'</h4><div class="discover-meta">'+esc(x.company)+' · '+esc(x.source)+' · '+esc(x.location)+' · '+esc(x.eligibility||'Eligibility not confirmed')+'</div>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+(x.categories||[]).map(c=>'<span class="discover-badge">'+esc(c)+'</span>').join('')+(x.salary?'<p>Pay: '+esc(x.salary)+'</p>':'')+'<div class="actions"><a class="btn sm" href="'+esc(x.url)+'" target="_blank" rel="noopener">View opportunity ↗</a><button class="btn alt sm" onclick="saveDiscovered(\''+esc(x.id)+'\')">Save to tracker</button></div><small>Source: '+esc(x.source)+'</small></article>').join('');
     if(data.sourceErrors?.length)label.textContent+=' · '+data.sourceErrors.length+' source(s) temporarily unavailable';
   }catch(e){label.textContent='Feed unavailable: '+e.message;box.innerHTML='<div class="empty">Could not load the daily feed. Try Refresh later.</div>';}
   finally{if(manual){btn.disabled=false;btn.textContent='↻ Refresh';}}
@@ -66,7 +66,7 @@ function saveDiscovered(id){
   const x=(window.earnRadarFeed||[]).find(i=>i.id===id);
   if(!x){notify('Refresh the feed and try again');return;}
   if(items.some(i=>i.sourceId===id)){notify('Already saved to your tracker');return;}
-  items=[...items,{id:String(Date.now()),created:Date.now(),title:x.title,platform:x.source+' · '+x.company,category:(x.categories||['Other'])[0],rewardType:'Cash',amount:0,status:'Saved',deadline:'',eligibility:x.location,url:x.url,notes:(x.description||'')+'\\nOriginal source: '+x.source,sourceId:id}];
+  items=[...items,{id:String(Date.now()),created:Date.now(),title:x.title,platform:x.source+' · '+x.company,category:(x.categories||['Other'])[0],rewardType:'Cash',amount:0,status:'Saved',deadline:'',eligibility:x.eligibility||x.location,url:x.url,notes:(x.description||'')+'\\nOriginal source: '+x.source,sourceId:id}];
   persist();notify('Added to your pipeline');
 }
 
