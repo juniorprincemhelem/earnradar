@@ -180,7 +180,9 @@ def main():
     for item in found:
         key = re.sub(r"[^a-z0-9]", "", item["url"].lower())
         if key and key not in unique: unique[key] = item
-    listings = sorted(unique.values(), key=lambda x: x.get("published",""), reverse=True)[:150]
+    listings = sorted(unique.values(), key=lambda x: x.get("published", ""), reverse=True)
+    listings.sort(key=lambda x: x.get("eligibilityStatus") != "Likely eligible")
+    listings = listings[:150]
     output = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "count": len(listings), "sourcesChecked": checked,
