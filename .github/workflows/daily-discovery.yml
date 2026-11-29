@@ -1,5 +1,9 @@
 name: EarnRadar daily opportunity scan
 on:
+  push:
+    paths:
+      - "scripts/discover.py"
+      - ".github/workflows/daily-discovery.yml"
   schedule:
     - cron: "0 8 * * *"
   workflow_dispatch:
