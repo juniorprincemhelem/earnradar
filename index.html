@@ -46,5 +46,30 @@ $('form').addEventListener('submit',e=>{e.preventDefault();let id=$('itemId').va
 function editGoal(){let v=prompt('Monthly cash earnings target in USD:',goal);if(v!==null&&Number(v)>=0){goal=Number(v);localStorage.setItem(GOAL,goal);render()}}
 function exportData(){let blob=new Blob([JSON.stringify({items,goal},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='earnradar-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.items))throw Error();items=d.items;goal=Number(d.goal||200);localStorage.setItem(GOAL,goal);persist();notify('Backup imported')}catch{alert('That backup file is not valid.')}};r.readAsText(f);e.target.value=''}
+
+async function loadDiscover(manual=false){
+  const box=$('discoverList'),label=$('feedUpdated'),btn=$('refreshFeed');
+  if(manual){btn.disabled=true;btn.textContent='Checking…';}
+  try{
+    const res=await fetch('https://raw.githubusercontent.com/juniorprincemhelem/earnradar/main/opportunities.json?ts='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw Error('Feed is not published yet');
+    const data=await res.json(),rows=data.opportunities||[];
+    window.earnRadarFeed=rows;
+    label.textContent='Last daily scan: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString():'Not yet run')+' · '+rows.length+' matches';
+    if(!rows.length){box.innerHTML='<div class="empty">No matching listings yet. The daily scan will fill this feed when it finds relevant openings.</div>';return;}
+    box.innerHTML=rows.slice(0,30).map(x=>'<article class="discover-card"><h4>'+esc(x.title)+'</h4><div class="discover-meta">'+esc(x.company)+' · '+esc(x.source)+' · '+esc(x.location)+'</div>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+(x.categories||[]).map(c=>'<span class="discover-badge">'+esc(c)+'</span>').join('')+(x.salary?'<p>Pay: '+esc(x.salary)+'</p>':'')+'<div class="actions"><a class="btn sm" href="'+esc(x.url)+'" target="_blank" rel="noopener">View opportunity ↗</a><button class="btn alt sm" onclick="saveDiscovered(\''+esc(x.id)+'\')">Save to tracker</button></div><small>Source: '+esc(x.source)+'</small></article>').join('');
+    if(data.sourceErrors?.length)label.textContent+=' · '+data.sourceErrors.length+' source(s) temporarily unavailable';
+  }catch(e){label.textContent='Feed unavailable: '+e.message;box.innerHTML='<div class="empty">Could not load the daily feed. Try Refresh later.</div>';}
+  finally{if(manual){btn.disabled=false;btn.textContent='↻ Refresh';}}
+}
+function saveDiscovered(id){
+  const x=(window.earnRadarFeed||[]).find(i=>i.id===id);
+  if(!x){notify('Refresh the feed and try again');return;}
+  if(items.some(i=>i.sourceId===id)){notify('Already saved to your tracker');return;}
+  items=[...items,{id:String(Date.now()),created:Date.now(),title:x.title,platform:x.source+' · '+x.company,category:(x.categories||['Other'])[0],rewardType:'Cash',amount:0,status:'Saved',deadline:'',eligibility:x.location,url:x.url,notes:(x.description||'')+'\\nOriginal source: '+x.source,sourceId:id}];
+  persist();notify('Added to your pipeline');
+}
+
+loadDiscover(false);
 render();
 </script></body></html>
