@@ -109,7 +109,7 @@ def norm(raw, source, base):
 def norm_search_result(result, query):
     title = text(result.get("title")).strip()
     # Drop broad job-board/category pages; keep individual role or campaign pages.
-    if re.search(r"\\bjobs\\b", title.lower()) and re.search(r"\\b(remote|freelance|international|worldwide|browse|search|apply online)\\b", title.lower()):
+    if re.search(r"\bjobs\b", title.lower()) and re.search(r"\b(remote|freelance|international|worldwide|browse|search|apply online)\b", title.lower()):
         return None
     url = text(result.get("url")).strip()
     desc = text(result.get("content")).strip()
