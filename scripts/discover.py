@@ -39,10 +39,16 @@ def norm(raw, source, base):
     desc = text(raw.get("description") or raw.get("excerpt") or raw.get("summary"))
     tags = text(raw.get("tags") or raw.get("skills") or raw.get("category"))
     location = text(raw.get("location") or raw.get("candidate_required_location") or raw.get("locationRestriction") or raw.get("region"))
-    combined = " ".join([title, desc[:5000], tags]).lower()
+    combined = " ".join([title, tags]).lower()
     if not title or not url or not url.startswith("http"): return None
     matches = [label for label, words in SKILLS.items() if any(w in combined for w in words)]
     if not matches: return None
+    loc = location.lower()
+    broad = any(w in loc for w in ["worldwide", "global", "anywhere", "all countries", "africa", "nigeria", "emea", "remote"])
+    restricted = any(w in loc for w in ["us only", "usa only", "united states only", "canada only", "uk only", "europe only", "eu only"])
+    if restricted and not broad: return None
+    if loc and not broad and any(w in loc for w in ["united states", "usa", "canada", "united kingdom", "uk", "europe", "germany", "france", "india", "australia"]):
+        return None
     salary = raw.get("salary") or raw.get("salaryRange") or raw.get("salary_range") or ""
     date = raw.get("date") or raw.get("pubDate") or raw.get("published_at") or raw.get("publishedAt") or ""
     return {
@@ -50,6 +56,7 @@ def norm(raw, source, base):
         "title": title, "company": company or "Not specified",
         "source": source, "source_url": base, "url": url,
         "location": location or "Not specified — check listing",
+        "eligibility": "Nigeria / Africa / worldwide" if any(w in loc for w in ["worldwide", "global", "anywhere", "all countries", "africa", "nigeria", "emea"]) else "Not specified — verify Nigeria eligibility",
         "salary": text(salary), "published": text(date),
         "categories": matches, "rewardType": "Cash / salary (verify listing)",
         "description": re.sub(r"<[^>]+>", " ", desc)[:360].strip(),
