@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Daily, no-key opportunity discovery for EarnRadar."""
-import json, re, urllib.request
+"""Daily opportunity discovery from public feeds and Tavily web search."""
+import json, os, re, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,23 +17,55 @@ SKILLS = {
     "Marketing / community": ["social media manager", "social media specialist", "community manager", "influencer marketing", "creator partnerships"],
     "Web3": ["web3", "crypto", "blockchain", "solana"],
 }
+SEARCHES = [
+    "remote paid video editor freelance jobs hiring worldwide",
+    "remote graphic designer freelance jobs accepting international applicants",
+    "paid AI trainer prompt engineering generative AI content creator opportunities",
+    "remote freelance content writer copywriter scriptwriter paid jobs worldwide",
+    "remote social media manager community manager creator partnership paid jobs",
+    "Web3 crypto blockchain writing community bounties paid campaigns opportunities",
+]
+OPPORTUNITY_TERMS = [
+    "hiring", "job", "jobs", "apply", "career", "freelance", "contract",
+    "paid", "salary", "bounty", "campaign", "creator program", "opportunity",
+    "vacancy", "opening", "recruit", "compensation"
+]
+
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent":"EarnRadar/1.0 (daily public-feed reader)"})
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode("utf-8", "replace"))
+
+def tavily_search(query, api_key):
+    body = json.dumps({
+        "api_key": api_key, "query": query, "topic": "general",
+        "search_depth": "basic", "max_results": 8,
+        "include_answer": False, "include_raw_content": False
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.tavily.com/search", data=body,
+        headers={"Content-Type":"application/json", "Accept":"application/json"},
+        method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
 def text(v):
     if isinstance(v, list): return " ".join(map(str,v))
     return str(v or "")
+
+def categories_for(value):
+    value = value.lower()
+    return [label for label, words in SKILLS.items() if any(w in value for w in words)]
+
 def norm(raw, source, base):
     title = text(raw.get("title") or raw.get("position") or raw.get("name")).strip()
     company = text(raw.get("company") or raw.get("company_name") or raw.get("organization")).strip()
     url = text(raw.get("url") or raw.get("job_url") or raw.get("applicationLink") or raw.get("link")).strip()
     desc = text(raw.get("description") or raw.get("excerpt") or raw.get("summary"))
-    tags = text(raw.get("tags") or raw.get("skills") or raw.get("category"))
     location = text(raw.get("location") or raw.get("candidate_required_location") or raw.get("locationRestriction") or raw.get("region"))
-    combined = title.lower()
     if not title or not url or not url.startswith("http"): return None
-    matches = [label for label, words in SKILLS.items() if any(w in combined for w in words)]
+    matches = categories_for(title)
     if not matches: return None
     loc = location.lower()
     broad = any(w in loc for w in ["worldwide", "global", "anywhere", "all countries", "africa", "nigeria", "emea", "remote"])
@@ -51,12 +83,36 @@ def norm(raw, source, base):
         "eligibility": "Nigeria / Africa / worldwide" if any(w in loc for w in ["worldwide", "global", "anywhere", "all countries", "africa", "nigeria", "emea"]) else "Not specified — verify Nigeria eligibility",
         "salary": text(salary), "published": text(date),
         "categories": matches, "rewardType": "Cash / salary (verify listing)",
-        "description": re.sub(r"<[^>]+>", " ", desc)[:360].strip(),
+        "description": re.sub(r"<[^>]+>", " ", desc)[:500].strip(),
         "discoveredAt": datetime.now(timezone.utc).isoformat()
     }
+
+def norm_search_result(result, query):
+    title = text(result.get("title")).strip()
+    url = text(result.get("url")).strip()
+    desc = text(result.get("content")).strip()
+    combined = title + " " + desc
+    matches = categories_for(combined)
+    if not title or not url.startswith("http") or not matches: return None
+    if not any(term in combined.lower() for term in OPPORTUNITY_TERMS): return None
+    domain = re.sub(r"^www\.", "", urllib.request.urlparse(url).netloc) if hasattr(urllib.request, "urlparse") else ""
+    return {
+        "id": re.sub(r"[^a-z0-9]+","-", ("tavily-"+url).lower())[:150],
+        "title": title, "company": domain or "Not specified",
+        "source": "Tavily Web Search", "source_url": "https://tavily.com",
+        "url": url, "location": "Not specified — check listing",
+        "eligibility": "Not specified — verify Nigeria eligibility",
+        "salary": "", "published": text(result.get("published_date")),
+        "categories": matches, "rewardType": "Opportunity lead — verify payment",
+        "description": (desc[:500] or "Found through a targeted web search.") + " Search: " + query,
+        "discoveredAt": datetime.now(timezone.utc).isoformat()
+    }
+
 def main():
     found, errors = [], []
+    checked = 0
     for source, endpoint, base in SOURCES:
+        checked += 1
         try:
             payload = get(endpoint)
             if source == "Remote OK":
@@ -70,16 +126,32 @@ def main():
                     if item: found.append(item)
         except Exception as exc:
             errors.append(source + ": " + str(exc)[:160])
+
+    api_key = os.environ.get("TAVILY_API_KEY", "").strip()
+    if api_key:
+        for query in SEARCHES:
+            checked += 1
+            try:
+                payload = tavily_search(query, api_key)
+                for result in payload.get("results", []):
+                    item = norm_search_result(result, query)
+                    if item: found.append(item)
+            except Exception as exc:
+                errors.append("Tavily (" + query[:42] + "): " + str(exc)[:140])
+    else:
+        errors.append("Tavily: TAVILY_API_KEY secret is not configured; web search skipped.")
+
     unique = {}
     for item in found:
-        key = re.sub(r"[^a-z0-9]", "", item["title"].lower()+item["company"].lower())
+        key = re.sub(r"[^a-z0-9]", "", item["url"].lower())
         if key and key not in unique: unique[key] = item
     listings = sorted(unique.values(), key=lambda x: x.get("published",""), reverse=True)[:150]
     output = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "count": len(listings), "sourcesChecked": len(SOURCES),
+        "count": len(listings), "sourcesChecked": checked,
         "sourceErrors": errors, "opportunities": listings
     }
     Path("opportunities.json").write_text(json.dumps(output, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    print(f"Saved {len(listings)} matched opportunities; source errors: {len(errors)}")
+    print(f"Saved {len(listings)} matched opportunities from {checked} sources/searches; errors: {len(errors)}")
+
 if __name__ == "__main__": main()
