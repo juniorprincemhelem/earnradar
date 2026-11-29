@@ -75,6 +75,15 @@ def categories_for(value):
     value = value.lower()
     return [label for label, words in SKILLS.items() if any(w in value for w in words)]
 
+def nigeria_eligibility(value):
+    """Classify explicit geographic signals; remote alone is not enough."""
+    value = re.sub(r"\s+", " ", value.lower())
+    positive = [r"\bnigeria\b", r"\bafrica(n)?\b", r"\bworldwide\b", r"\bany country\b", r"\banywhere in the world\b", r"\bwork from anywhere\b", r"\bglobally remote\b", r"\ball countries\b"]
+    if any(re.search(pattern, value) for pattern in positive):
+        return "Likely eligible"
+    return "Check eligibility"
+
+
 def norm(raw, source, base):
     title = text(raw.get("title") or raw.get("position") or raw.get("name")).strip()
     company = text(raw.get("company") or raw.get("company_name") or raw.get("organization")).strip()
@@ -98,7 +107,8 @@ def norm(raw, source, base):
         "title": title, "company": company or "Not specified",
         "source": source, "source_url": base, "url": url,
         "location": location or "Not specified — check listing",
-        "eligibility": "Nigeria / Africa / worldwide" if any(w in loc for w in ["worldwide", "global", "anywhere", "all countries", "africa", "nigeria", "emea"]) else "Not specified — verify Nigeria eligibility",
+        "eligibility": "Nigeria / Africa / worldwide" if nigeria_eligibility(location + " " + desc) == "Likely eligible" else "Not specified — verify Nigeria eligibility",
+        "eligibilityStatus": nigeria_eligibility(location + " " + desc),
         "salary": text(salary), "published": text(date),
         "categories": matches, "rewardType": "Cash / salary (verify listing)",
         "screening": "Basic scam-pattern filter passed — still verify employer and terms",
@@ -124,7 +134,8 @@ def norm_search_result(result, query):
         "title": title, "company": domain or "Not specified",
         "source": "Tavily Web Search", "source_url": "https://tavily.com",
         "url": url, "location": "Not specified — check listing",
-        "eligibility": "Not specified — verify Nigeria eligibility",
+        "eligibility": "Nigeria / Africa / worldwide" if nigeria_eligibility(combined) == "Likely eligible" else "Not specified — verify Nigeria eligibility",
+        "eligibilityStatus": nigeria_eligibility(combined),
         "salary": "", "published": text(result.get("published_date")),
         "categories": matches, "rewardType": "Opportunity lead — verify payment",
         "screening": "Basic scam-pattern filter passed — still verify employer and terms",
