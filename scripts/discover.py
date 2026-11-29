@@ -2,7 +2,8 @@
 """Daily opportunity discovery from public feeds and Tavily web search."""
 import json, os, re, urllib.request
 from datetime import datetime, timezone
-from pathlib import Path\nfrom urllib.parse import urlparse
+from pathlib import Path
+from urllib.parse import urlparse
 
 SOURCES = [
     ("Remote OK", "https://remoteok.com/api", "https://remoteok.com"),
@@ -95,7 +96,7 @@ def norm_search_result(result, query):
     matches = categories_for(combined)
     if not title or not url.startswith("http") or not matches: return None
     if not any(term in combined.lower() for term in OPPORTUNITY_TERMS): return None
-    domain = re.sub(r"^www\.", "", urllib.request.urlparse(url).netloc) if hasattr(urllib.request, "urlparse") else ""
+    domain = re.sub(r"^www\.", "", urlparse(url).netloc)
     return {
         "id": re.sub(r"[^a-z0-9]+","-", ("tavily-"+url).lower())[:150],
         "title": title, "company": domain or "Not specified",
