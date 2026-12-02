@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-30T20:48:11.772748+00:00",
-  "count": 22,
+  "updatedAt": "2026-12-02T05:23:27.435208+00:00",
+  "count": 24,
   "sourcesChecked": 9,
   "sourceErrors": [],
   "opportunities": [
@@ -22,7 +22,27 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "Get a Copywriter – Read Get a Copywriter Review – Worldwide. Work as a freelance writer, editor, or keyword researcher on client projects across many industries, choosing how much or how little you want to write each month. You must pass an English proficiency test and submit verified writing samples or complete a test assignment; strong writing skills and attention to detail are required. Pay ranges from $55 to $80 per 1,000 words for Pro writers and $122 to $176 per 1,000 words for Expert Search: remote freelance content writer copywriter scriptwriter paid jobs worldwide",
-      "discoveredAt": "2026-11-30T20:48:08.842723+00:00"
+      "discoveredAt": "2026-12-02T05:23:25.418496+00:00"
+    },
+    {
+      "id": "tavily-https-becomeawriter-com-jobs",
+      "title": "Live writing jobs, updated daily, pay listed first · becomeawriter.com",
+      "company": "becomeawriter.com",
+      "source": "Tavily Web Search",
+      "source_url": "https://tavily.com",
+      "url": "https://becomeawriter.com/jobs",
+      "location": "Not specified — check listing",
+      "eligibility": "Nigeria / Africa / worldwide",
+      "eligibilityStatus": "Likely eligible",
+      "salary": "",
+      "published": "",
+      "categories": [
+        "Writing"
+      ],
+      "rewardType": "Opportunity lead — verify payment",
+      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
+      "description": "Content Strategist - 12 Month ContractCAD 57,000-80,000/yearD2L · Canada · via Jobicy · Content marketingConversational AI & UX/Product Copywriter (Contract)$90-100/hourMaven Clinic · USA · via Jobicy · CopywritingFreelance Ghostwriter - Romance/Romantasy$20-35/hourInkitt · United States · via Himalayas · GhostwritingCode-Switched Writing (Paid Data Task, Remote, Contract)$13-17/hourKled AI · Vietnam · via Himalayas · General writingWriting in Your Own Language (Paid Data Task, Remote, [...] Mak Search: remote freelance content writer copywriter scriptwriter paid jobs worldwide",
+      "discoveredAt": "2026-12-02T05:23:25.419196+00:00"
     },
     {
       "id": "tavily-https-socialmediajobsremote-com-jobs-6af2e9a8-a74c-4a87-b402-f7753fde1b51",
@@ -42,27 +62,47 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "# Community Manager – Social Media (Fully Remote – Creator Economy)\n\nApex Engage Partners\n\n📍 Remote💰 $26 - $38 / hour💼 Remote / WFH🕒 Posted 7 hours ago\n\n🚨 ⚠️ Applications for this position close on Saturday, Mar 28.\n\n## Job Description [...] ## Job Description\n\nAre you obsessed with creating content that actually gets engagement? Apex Engage Partners is hiring a Community Manager – Social Media (Fully Remote – Creator Economy) to lead our organic social strategy across TikTok, Instagram, and You Search: remote social media manager community manager creator partnership paid jobs",
-      "discoveredAt": "2026-11-30T20:48:10.498574+00:00"
+      "discoveredAt": "2026-12-02T05:23:26.414976+00:00"
     },
     {
-      "id": "himalayas-https-himalayas-app-companies-mercor-jobs-adobe-premiere-video-editor-utm-source-api",
-      "title": "Adobe Premiere Video Editor",
+      "id": "himalayas-https-himalayas-app-companies-mercor-jobs-diagnostic-radiologist-ai-trainer-utm-source-api",
+      "title": "Diagnostic Radiologist - AI Trainer",
       "company": "Not specified",
       "source": "Himalayas",
       "source_url": "https://himalayas.app/jobs",
-      "url": "https://himalayas.app/companies/mercor/jobs/adobe-premiere-video-editor?utm_source=api",
+      "url": "https://himalayas.app/companies/mercor/jobs/diagnostic-radiologist-ai-trainer?utm_source=api",
       "location": "Not specified — check listing",
       "eligibility": "Not specified — verify Nigeria eligibility",
       "eligibilityStatus": "Check eligibility",
       "salary": "",
-      "published": "1796065390",
+      "published": "1796181665",
       "categories": [
-        "Video editing"
+        "AI content"
       ],
       "rewardType": "Cash / salary (verify listing)",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
-      "description": "About the job   Mercor  connects elite creative and technical talent with leading AI research labs. Headquartered in San Francisco, our investors include  Benchmark ,  General Catalyst ,  Peter Thiel ,  Adam D'Angelo ,  Larry Summers , and  Jack Dorsey .   Position:  Adobe Premiere Expert  Type:  Contract   Compensation:  $60–$80/hour   Location:  Remote   Role Responsibilities  \n Develop and execute video editing projects using  Adobe Premiere . \n Enhance video quality through advanced postpro",
-      "discoveredAt": "2026-11-30T20:48:03.469047+00:00"
+      "description": "About the job    Mercor   connects elite creative and technical talent with leading AI research labs. Headquartered in San Francisco, our investors include  Benchmark ,  General Catalyst ,  Peter Thiel ,  Adam D'Angelo ,  Larry Summers , and  Jack Dorsey .   Position:  Radiology Expert  Type:  Contract   Compensation:  $300–$400/hour   Location:  Remote   Role Responsibilities  \n Read de-identified studies such as  CT ,  MR , radiography, ultrasound,  PET/CT , and mammography. Write the referen",
+      "discoveredAt": "2026-12-02T05:23:20.934706+00:00"
+    },
+    {
+      "id": "himalayas-https-himalayas-app-companies-mercor-jobs-data-privacy-legal-expert-ai-trainer-utm-source-api",
+      "title": "Data Privacy Legal Expert - AI Trainer",
+      "company": "Not specified",
+      "source": "Himalayas",
+      "source_url": "https://himalayas.app/jobs",
+      "url": "https://himalayas.app/companies/mercor/jobs/data-privacy-legal-expert-ai-trainer?utm_source=api",
+      "location": "Not specified — check listing",
+      "eligibility": "Not specified — verify Nigeria eligibility",
+      "eligibilityStatus": "Check eligibility",
+      "salary": "",
+      "published": "1796181442",
+      "categories": [
+        "AI content"
+      ],
+      "rewardType": "Cash / salary (verify listing)",
+      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
+      "description": "About the job    Mercor   connects elite creative and technical talent with leading AI research labs. Headquartered in San Francisco, our investors include  Benchmark ,  General Catalyst ,  Peter Thiel ,  Adam D'Angelo ,  Larry Summers , and  Jack Dorsey .   Position:  Legal Expert — Data Privacy and Cybersecurity  Type:  Contract   Compensation:  $120/hour   Location:  Remote   Role Responsibilities  \n Review published legal-benchmark tasks in  data privacy  and  cybersecurity . Adjudicate pub",
+      "discoveredAt": "2026-12-02T05:23:20.938056+00:00"
     },
     {
       "id": "tavily-https-www-botswajob-com-job-vacancies-botswana-freelance-graphic-designer-remote-117286",
@@ -82,7 +122,27 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "Experience  \nWe are open to designers with or without professional experience. However, you must have a strong portfolio that showcases your skills across the areas mentioned above (logos, posters, brochures, banners, etc.). If you are a talented newcomer with a strong portfolio, we want to hear from you.\n\n### Job criteria for job ad : Freelance Graphic Designer - Remote [...] ### Required profile for job ad : Freelance Graphic Designer - Remote\n\n- Be proficient in any of the following design so Search: remote graphic designer freelance jobs accepting international applicants",
-      "discoveredAt": "2026-11-30T20:48:05.714278+00:00"
+      "discoveredAt": "2026-12-02T05:23:22.763032+00:00"
+    },
+    {
+      "id": "tavily-https-www-upwork-com-freelance-jobs-apply-full-time-graphic-designer-indesign-illustrator-photoshop-022127405394932145376",
+      "title": "Full-Time Graphic Designer | InDesign, Illustrator, Photoshop & AI - Freelance Job in Graphic, Editorial & Presentation Design - $180.00 Fixed Price, posted November 30, 2026 - Contract to Hire - Upwork",
+      "company": "upwork.com",
+      "source": "Tavily Web Search",
+      "source_url": "https://tavily.com",
+      "url": "https://www.upwork.com/freelance-jobs/apply/Full-Time-Graphic-Designer-InDesign-Illustrator-Photoshop_~022127405394932145376",
+      "location": "Not specified — check listing",
+      "eligibility": "Not specified — verify Nigeria eligibility",
+      "eligibilityStatus": "Check eligibility",
+      "salary": "",
+      "published": "",
+      "categories": [
+        "Graphic design"
+      ],
+      "rewardType": "Opportunity lead — verify payment",
+      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
+      "description": "Full-Time Graphic Designer – Adobe InDesign Specialist (Remote) Salary: PKR 50,000 per month – Fixed, Non-Negotiable Contract: 6 Months | Full-Time | Remote (Pakistan) We are looking for a creative, reliable and detail-oriented Graphic Designer to support ongoing design projects for multiple international brands. This is a long-term, full-time position for someone who can work independently, follow brand guidelines and deliver professional-quality designs consistently. Required Skills - Adobe [. Search: remote graphic designer freelance jobs accepting international applicants",
+      "discoveredAt": "2026-12-02T05:23:22.764029+00:00"
     },
     {
       "id": "tavily-https-generativeaiacademy-ae-prompt-engineering-jobs-after-course",
@@ -102,7 +162,27 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "Help companies adopt AI tools by training their teams, creating prompt libraries, and streamlining workflows using generative AI.\n\n🔹 Great for: MBAs, business analysts, digital transformation leaders  \n🔹 Average Projects: AED 10K–50K depending on client size\n\n### 7. AI Course Creator / Trainer\n\nUse your skills to build your own course, YouTube channel, or training material — even teach others Prompt Engineering online or offline. [...] 🔹 Where you’ll work: Tech startups, SaaS companies, AI labs  Search: paid AI trainer prompt engineering generative AI content creator opportunities",
-      "discoveredAt": "2026-11-30T20:48:07.555699+00:00"
+      "discoveredAt": "2026-12-02T05:23:24.031446+00:00"
+    },
+    {
+      "id": "tavily-https-www-ziprecruiter-com-jobs-ai-prompt-training",
+      "title": "$50k-$107k Ai Prompt Training Jobs (NOW HIRING) Nov 2026",
+      "company": "ziprecruiter.com",
+      "source": "Tavily Web Search",
+      "source_url": "https://tavily.com",
+      "url": "https://www.ziprecruiter.com/Jobs/Ai-Prompt-Training",
+      "location": "Not specified — check listing",
+      "eligibility": "Not specified — verify Nigeria eligibility",
+      "eligibilityStatus": "Check eligibility",
+      "salary": "",
+      "published": "",
+      "categories": [
+        "AI content"
+      ],
+      "rewardType": "Opportunity lead — verify payment",
+      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
+      "description": "Browse 1000+ AI PROMPT TRAINING jobs ($50k-$107k) $35 - $46.50/hr Estimated pay Experience developing or delivering AI literacy, generative AI, Search: paid AI trainer prompt engineering generative AI content creator opportunities",
+      "discoveredAt": "2026-12-02T05:23:24.031629+00:00"
     },
     {
       "id": "tavily-https-validcollege-com-articles-jobs-ai-trainer-and-prompt-writing-jobs-rising-fast-in-india-6h4k",
@@ -122,7 +202,27 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "Some job listings mention salaries ranging from entry-level freelance projects to high-paying specialised AI communication roles depending on expertise and experience.\n\n| Job Type | Common Requirement |\n---|\n| Prompt Writer | Strong English and AI tool knowledge |\n| AI Trainer | Data review and response evaluation |\n| AI Content Specialist | Editing and research skills |\n| AI Video Creator | Generative AI media tools experience | [...] ## AI Trainer and Prompt Writing Roles Emerging Rapidly Acro Search: paid AI trainer prompt engineering generative AI content creator opportunities",
-      "discoveredAt": "2026-11-30T20:48:07.556518+00:00"
+      "discoveredAt": "2026-12-02T05:23:24.032329+00:00"
+    },
+    {
+      "id": "tavily-https-www-ziprecruiter-com-jobs-ai-prompt-writer",
+      "title": "$18-$54/hr Ai Prompt Writer Jobs (NOW HIRING) Feb 2026",
+      "company": "ziprecruiter.com",
+      "source": "Tavily Web Search",
+      "source_url": "https://tavily.com",
+      "url": "https://www.ziprecruiter.com/Jobs/Ai-Prompt-Writer",
+      "location": "Not specified — check listing",
+      "eligibility": "Not specified — verify Nigeria eligibility",
+      "eligibilityStatus": "Check eligibility",
+      "salary": "",
+      "published": "",
+      "categories": [
+        "AI content"
+      ],
+      "rewardType": "Opportunity lead — verify payment",
+      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
+      "description": "Log In\n\n Log In\n\n## Freelance English Writer - AI Trainer\n\nAustin, TX\n\nMindrift connects specialists with project-based AI opportunities for leading tech companies ... An understanding of prompt engineering or LLM evaluation \\ Experience with QA testing for complex ...\n\nMindrift\n\n## Freelance English Writer - AI Trainer\n\nAustin, TX\n\n$30/hr [...] $25 - $30/hr\n\nSubject-matter expertise in prompt engineering, LLM capabilities, and AI deployment for business ... Excellent written communication skill Search: paid AI trainer prompt engineering generative AI content creator opportunities",
+      "discoveredAt": "2026-12-02T05:23:24.032763+00:00"
     },
     {
       "id": "tavily-https-www-youtube-com-watch-v-npxoy2dxbum",
@@ -142,7 +242,27 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "Focus: Teaching others how to use generative AI via prompts and toolkits.\nOpportunities: Writing tutorials, building demos, speaking at conferences.\n\n5. 5. Researcher in Prompt Optimization\n\nField: Studying prompt tuning, few-shot learning, and retrieval-augmented generation (RAG).\nInstitutions: Academic labs, AI startups, big tech research teams.\n\n6. 6. AI Content Specialist [...] Use Case: Use AI to generate high-quality content at scale—social media posts, blogs, ads, or scripts—while refinin Search: paid AI trainer prompt engineering generative AI content creator opportunities",
-      "discoveredAt": "2026-11-30T20:48:07.557330+00:00"
+      "discoveredAt": "2026-12-02T05:23:24.033492+00:00"
+    },
+    {
+      "id": "tavily-https-ai47labs-com-career-development-10-lucrative-generative-ai-jobs-future-proof-career-bbb",
+      "title": "10 Lucrative Generative AI Jobs for a Future Proof Career",
+      "company": "ai47labs.com",
+      "source": "Tavily Web Search",
+      "source_url": "https://tavily.com",
+      "url": "https://ai47labs.com/career-development/10-lucrative-generative-ai-jobs-future-proof-career-bbb",
+      "location": "Not specified — check listing",
+      "eligibility": "Not specified — verify Nigeria eligibility",
+      "eligibilityStatus": "Check eligibility",
+      "salary": "",
+      "published": "",
+      "categories": [
+        "AI content"
+      ],
+      "rewardType": "Opportunity lead — verify payment",
+      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
+      "description": "- What they do: They design and deliver courses, workshops. tutorials on various aspects of generative AI – from basic prompt engineering for beginners to advanced model development for experienced engineers. They break down complex concepts into digestible insights, making AI accessible to a wider audience. This could be in universities, corporate training programs, online platforms, or even creating YouTube content. [...] Definitely! While many roles require strong coding skills, there are als Search: paid AI trainer prompt engineering generative AI content creator opportunities",
+      "discoveredAt": "2026-12-02T05:23:24.034283+00:00"
     },
     {
       "id": "tavily-https-promptacademy-in-career-opportunities-after-prompt-engineering",
@@ -162,67 +282,7 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "1. Is prompt engineering a good career in India?\n\n   \n\nYes. With the rapid growth of AI adoption, prompt engineering has become one of the most in-demand and high-paying skills in India.\n\n   \n\n2. What are the career opportunities after prompt engineering?\n\n   \n\nYou can work as a Prompt Engineer, AI Content Specialist, Automation Expert, Chatbot Designer, Data Analyst with AI tools, AI Trainer, or even a Freelance AI Consultant. [...] Companies are hiring AI experts to create automated workflows, Search: paid AI trainer prompt engineering generative AI content creator opportunities",
-      "discoveredAt": "2026-11-30T20:48:07.558081+00:00"
-    },
-    {
-      "id": "tavily-https-ae-indeed-com-q-ai-generative-jobs-html",
-      "title": "300+ Ai Generative Jobs, Employment 30 November 2026| Indeed",
-      "company": "ae.indeed.com",
-      "source": "Tavily Web Search",
-      "source_url": "https://tavily.com",
-      "url": "https://ae.indeed.com/q-ai-generative-jobs.html",
-      "location": "Not specified — check listing",
-      "eligibility": "Not specified — verify Nigeria eligibility",
-      "eligibilityStatus": "Check eligibility",
-      "salary": "",
-      "published": "",
-      "categories": [
-        "AI content"
-      ],
-      "rewardType": "Opportunity lead — verify payment",
-      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
-      "description": "# ai generative jobs\n\nSort by:\n\nrelevance-date\n\n### People also searched:\n\n## Job Post Details\n\n#### Freelance Generative AI & Prompt Engineering Trainer\n\n#### Job details\n\nPay information not provided\n\nPart-time\n\nRemote\n\n#### Full job description\n\nJob Type: Part-time / Freelance\n\nWork Location: Remote\n\nPackage: Up to AED 1,000 (Project-Based)\n\nJob Description: [...] Job Description:\n\nLooking for an experienced Generative AI Trainer to conduct a beginner-level live online classes covering AI too Search: paid AI trainer prompt engineering generative AI content creator opportunities",
-      "discoveredAt": "2026-11-30T20:48:07.558540+00:00"
-    },
-    {
-      "id": "tavily-https-scholacareer-com-how-to-learn-ai-prompt-engineering-in-2026-free-and-paid-courses-skills-and-career-value",
-      "title": "How To Learn AI Prompt Engineering In 2026: Free And Paid Courses, Skills And Career Value Scholacareer.com",
-      "company": "scholacareer.com",
-      "source": "Tavily Web Search",
-      "source_url": "https://tavily.com",
-      "url": "https://scholacareer.com/how-to-learn-ai-prompt-engineering-in-2026-free-and-paid-courses-skills-and-career-value",
-      "location": "Not specified — check listing",
-      "eligibility": "Not specified — verify Nigeria eligibility",
-      "eligibilityStatus": "Check eligibility",
-      "salary": "",
-      "published": "",
-      "categories": [
-        "AI content"
-      ],
-      "rewardType": "Opportunity lead — verify payment",
-      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
-      "description": "| Course / Resource | Provider | Level | Cost | Certificate | Format | Official Source |\n ---  ---  --- \n| ChatGPT Prompt Engineering for Developers | DeepLearning.AI + OpenAI | Beginner–Intermediate | Free (verify) | Yes | Self-paced video | deeplearning.ai |\n| Generative AI with LLMs | DeepLearning.AI + AWS | Intermediate | Free to audit | Yes (paid) | Multi-week | coursera.org |\n| Prompt Engineering Guide | DAIR.AI | All levels | Free | No | Documentation | promptingguide.ai | [...] Provider: Search: paid AI trainer prompt engineering generative AI content creator opportunities",
-      "discoveredAt": "2026-11-30T20:48:07.559439+00:00"
-    },
-    {
-      "id": "tavily-https-axiomalpha-com-14-industries-hiring-ai-prompt-engineers",
-      "title": "14 Industries Hiring AI Prompt Engineers - Axiom Alpha",
-      "company": "axiomalpha.com",
-      "source": "Tavily Web Search",
-      "source_url": "https://tavily.com",
-      "url": "https://axiomalpha.com/14-industries-hiring-ai-prompt-engineers",
-      "location": "Not specified — check listing",
-      "eligibility": "Not specified — verify Nigeria eligibility",
-      "eligibilityStatus": "Check eligibility",
-      "salary": "",
-      "published": "",
-      "categories": [
-        "AI content"
-      ],
-      "rewardType": "Opportunity lead — verify payment",
-      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
-      "description": "> We are looking for more than one consultant/trainer that will be a part of our new training program related to the AI training courses. Please feel free to submit your proposal (your resume is mandatory). Please see the list of courses that we would like to offer to our students:\n> \n> Machine Learning\n> \n> Python\n> \n> ChatGPT, GPT-4 (OpenAI) or Murf or Synthesis or Fireflies AI or Speechify\n> \n> Pictory or Images.ai\n> \n> Jupyter Notebooks or Jasper or Lovo.ai\n> \n> Tidio or Neuraltext\n> [...] > Search: paid AI trainer prompt engineering generative AI content creator opportunities",
-      "discoveredAt": "2026-11-30T20:48:07.560296+00:00"
+      "discoveredAt": "2026-12-02T05:23:24.034986+00:00"
     },
     {
       "id": "tavily-https-www-remotewriterglobal-com",
@@ -242,7 +302,27 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "Explore writing roles across different niches and experience levels. Some beginner-friendly opportunities emphasize writing samples and practical skills rather than formal credentials.\n\n### Content Writer\n\nWrite blog posts and articles for business websites. The most common starting point for new remote writers.\n\nNo Experience Per-Article Pay\n\n### Copywriter\n\nWrite ads, emails, and landing pages designed to sell. Higher pay ceiling as you build a track record.\n\nHigher Pay Per-Project [...] Skip  Search: remote freelance content writer copywriter scriptwriter paid jobs worldwide",
-      "discoveredAt": "2026-11-30T20:48:08.842458+00:00"
+      "discoveredAt": "2026-12-02T05:23:25.418235+00:00"
+    },
+    {
+      "id": "tavily-https-jobs-mattnavarra-com-llms-txt",
+      "title": "https://jobs.mattnavarra.com/llms.txt",
+      "company": "jobs.mattnavarra.com",
+      "source": "Tavily Web Search",
+      "source_url": "https://tavily.com",
+      "url": "https://jobs.mattnavarra.com/llms.txt",
+      "location": "Not specified — check listing",
+      "eligibility": "Not specified — verify Nigeria eligibility",
+      "eligibilityStatus": "Check eligibility",
+      "salary": "",
+      "published": "",
+      "categories": [
+        "Marketing / community"
+      ],
+      "rewardType": "Opportunity lead — verify payment",
+      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
+      "description": "Pay is shown only where the employer publishes it. ## Find jobs - \\Remote social media jobs: 153 open. Remote social media manager, creator, community and paid social jobs you can do from anywhere. Hand-picked and checked every day by Geekout. - \\Social media jobs in the UK: 92 open. Social media manager, executive and community jobs across the UK, including London and remote UK roles. Updated four times a day by Geekout. - \\Social media jobs in the US: 229 open. Social media manager, creator [. Search: remote social media manager community manager creator partnership paid jobs",
+      "discoveredAt": "2026-12-02T05:23:26.415773+00:00"
     },
     {
       "id": "tavily-https-rolize-com-social-media-manager-jobs",
@@ -262,15 +342,15 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "Pay: $90,000 to $130,000 base.\n ### Community Manager\n\n  A specialist seat focused on community engagement, DMs, and the relationship side of social.\n\n  Community engagement at scale, DMs, brand mention monitoring, escalation handling.\n\n  Pay: $58,000 to $82,000 base.\n ### Influencer Partnerships Manager\n\n  A specialist seat focused on creator and influencer collaborations. Common at DTC, beauty, and lifestyle brand employers. [...] Creator sourcing, contract negotiation, campaign briefing, part Search: remote social media manager community manager creator partnership paid jobs",
-      "discoveredAt": "2026-11-30T20:48:10.499298+00:00"
+      "discoveredAt": "2026-12-02T05:23:26.416410+00:00"
     },
     {
-      "id": "tavily-https-www-roberthalf-com-us-en-jobs-all-online-community-manager",
-      "title": "31 Results for Online Community Manager Jobs",
-      "company": "roberthalf.com",
+      "id": "tavily-https-www-remotejobs-io-jobs-social-media-and-community-manager-0dbb6a2f-7f03-89d5-90a7-033fbb88e887",
+      "title": "Social Media and Community Manager | RemoteJobs.io",
+      "company": "remotejobs.io",
       "source": "Tavily Web Search",
       "source_url": "https://tavily.com",
-      "url": "https://www.roberthalf.com/us/en/jobs/all/online-community-manager",
+      "url": "https://www.remotejobs.io/jobs/social-media-and-community-manager-0dbb6a2f-7f03-89d5-90a7-033fbb88e887",
       "location": "Not specified — check listing",
       "eligibility": "Not specified — verify Nigeria eligibility",
       "eligibilityStatus": "Check eligibility",
@@ -281,68 +361,8 @@
       ],
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
-      "description": "Halesite, NY\n remote\n Permanent / Full Time\n 78000 - 80000 USD / Yearly\n We're partnering with an innovative food brand seeking an Organic Social Content Manager to lead organic social strategy, content creation, community engagement, and influencer support across Instagram, TikTok, Facebook, YouTube, X, and emerging platforms. Search: remote social media manager community manager creator partnership paid jobs",
-      "discoveredAt": "2026-11-30T20:48:10.499530+00:00"
-    },
-    {
-      "id": "tavily-https-www-ziprecruiter-com-jobs-creator-partnership-manager-in-new-york-ny",
-      "title": "$69k-$107k Creator Partnership Manager Jobs in New York, NY",
-      "company": "ziprecruiter.com",
-      "source": "Tavily Web Search",
-      "source_url": "https://tavily.com",
-      "url": "https://www.ziprecruiter.com/Jobs/Creator-Partnership-Manager/-in-New-York,NY",
-      "location": "Not specified — check listing",
-      "eligibility": "Not specified — verify Nigeria eligibility",
-      "eligibilityStatus": "Check eligibility",
-      "salary": "",
-      "published": "",
-      "categories": [
-        "Marketing / community"
-      ],
-      "rewardType": "Opportunity lead — verify payment",
-      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
-      "description": "$60K - $62K/yr\n\nSocial Media Marketing Manager As our Social Media Marketing Manager, you will own the content and ... This compensation plan rewards your ability to turn content and creator partnerships into leads ...\n\n$80K - $90K/yr\n\nThis is a hands-on role, owning everything from strategy to the day-to-day of posting, community management, and creator outreach. The Social Media & Partnerships Manager will work closely with the ...\n\n$75K - $85K/yr [...] $51K - $100K/yr\n\nCreator Manager New Yor Search: remote social media manager community manager creator partnership paid jobs",
-      "discoveredAt": "2026-11-30T20:48:10.500337+00:00"
-    },
-    {
-      "id": "tavily-https-x-com-cryptoogg-status-2100257197473284153",
-      "title": "CryptoGG👨🏻‍🎓 on X: \"Still looking for Web3 jobs in the wrong place 👀 a lot of web3 work never becomes a job listing. tea…\"",
-      "company": "x.com",
-      "source": "Tavily Web Search",
-      "source_url": "https://tavily.com",
-      "url": "https://x.com/CryptooGG_/status/2100257197473284153",
-      "location": "Not specified — check listing",
-      "eligibility": "Not specified — verify Nigeria eligibility",
-      "eligibilityStatus": "Check eligibility",
-      "salary": "",
-      "published": "",
-      "categories": [
-        "Web3"
-      ],
-      "rewardType": "Opportunity lead — verify payment",
-      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
-      "description": "gitcoin : open-source bounties and grants. usually more serious work with longer timelines.\n\nlayer3 : quests and ecosystem campaigns. one of the easier ways to start getting paid for contributions.\n\nscribble dao : writing, research and contributor opportunities.\n\nquestbook : grants for builders working on bigger ideas, not just small tasks.\n\ndework : DAO task boards covering everything from community to ops and development.\n\nwizz hq : creator campaigns and social/content work. [...] rova : quest Search: Web3 crypto blockchain writing community bounties paid campaigns opportunities",
-      "discoveredAt": "2026-11-30T20:48:11.767270+00:00"
-    },
-    {
-      "id": "tavily-https-taikai-network-en-blog-whats-a-web3-bounty",
-      "title": "What’s a web3 bounty? Complete guide to bounties - TAIKAI",
-      "company": "taikai.network",
-      "source": "Tavily Web Search",
-      "source_url": "https://tavily.com",
-      "url": "https://taikai.network/en/blog/whats-a-web3-bounty",
-      "location": "Not specified — check listing",
-      "eligibility": "Not specified — verify Nigeria eligibility",
-      "eligibilityStatus": "Check eligibility",
-      "salary": "",
-      "published": "",
-      "categories": [
-        "Web3"
-      ],
-      "rewardType": "Opportunity lead — verify payment",
-      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
-      "description": "Before projects are released, developers and researchers search for bugs and are rewarded for each bug found. The reward may vary depending on the security level of the bug. A critical-level bug will pay a bigger prize rather than a low-level one.\n\nOrganizations publish a smart contract code for developers to review and identify flaws.\n\nSome web3 bounty programs seek blockchain developers, designers, and UX writers to help them expand blockchain and web3 with new features. [...] Organizations, D Search: Web3 crypto blockchain writing community bounties paid campaigns opportunities",
-      "discoveredAt": "2026-11-30T20:48:11.768359+00:00"
+      "description": "remotejobs.io\n\n# Social Media and Community Manager\n\n## Job Summary\n\n$76,000 - $175,000 USD Annually\n\nHealth Insurance, Dental Insurance, Vision Insurance, Parental Leave, Retirement Savings, Paid Holidays, Paid Time Off, Career Development\n\nCanada or US National\n\nFull-time\n\nSocial Media, Writing\n\nlock image\n\nlock image [...] lock image\n\nShape and execute social strategies for game brands, create engaging content that resonates with audiences, and grow communities across platforms, fostering gen Search: remote social media manager community manager creator partnership paid jobs",
+      "discoveredAt": "2026-12-02T05:23:26.416838+00:00"
     },
     {
       "id": "tavily-https-blog-bepro-network-whats-a-web3-bounty-complete-guide",
@@ -362,7 +382,7 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "Organizations publish a smart contract code for developers to review and identify flaws.\n\n#### New features\n\nSome web3 bounty programs seek blockchain developers, designers, and UX writers to help them expand blockchain and web3 with new features.\n\n#### GitHub Repository Bounties\n\nSome bounty programs compensate researchers for discovering vulnerabilities and submitting solutions to GitHub repositories. [...] ### Why do web3 bounties matter?\n\nBounties are, after all, part of the web3 work cultur Search: Web3 crypto blockchain writing community bounties paid campaigns opportunities",
-      "discoveredAt": "2026-11-30T20:48:11.769314+00:00"
+      "discoveredAt": "2026-12-02T05:23:27.431448+00:00"
     },
     {
       "id": "tavily-https-web3bitsnbytes-substack-com-p-the-easiest-way-to-earn-money-in",
@@ -382,15 +402,15 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "📌Organizations publish a smart contract code for developers to review and identify flaws. Commonly known as smart contract Audits. Such bounties are generally more long term and help you build a proof of Work for yourself on the chain\n\nNew features🛠️🛠️💲\n\n📌A good chunk of web3 bounty programs seek blockchain devs, designers, and UX writers to help them expand blockchain\\[Get more users for their L1/L2 solution] and web3 with new features. [...] All those who seek such opportunities and provide se Search: Web3 crypto blockchain writing community bounties paid campaigns opportunities",
-      "discoveredAt": "2026-11-30T20:48:11.770129+00:00"
+      "discoveredAt": "2026-12-02T05:23:27.432220+00:00"
     },
     {
-      "id": "tavily-https-www-cointerminal-com-careers-blog-web3-bounties-and-grants",
+      "id": "tavily-https-cryptojob-org-blog-web3-bounties-and-grants",
       "title": "Web3 Bounties and Grants: Earn Before You Get Hired - CryptoJob",
-      "company": "cointerminal.com",
+      "company": "cryptojob.org",
       "source": "Tavily Web Search",
       "source_url": "https://tavily.com",
-      "url": "https://www.cointerminal.com/careers/blog/web3-bounties-and-grants",
+      "url": "https://cryptojob.org/blog/web3-bounties-and-grants",
       "location": "Not specified — check listing",
       "eligibility": "Not specified — verify Nigeria eligibility",
       "eligibilityStatus": "Check eligibility",
@@ -401,8 +421,8 @@
       ],
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
-      "description": "No. Categories include content writing, video, design, animation and research alongside development. Content bounties are the most accessible starting point for people with no crypto background.\n\n### How are bounties paid?\n\nTypically in stablecoins such as USDC or USDT. Some platforms use escrowed smart contracts so the reward is verifiably funded before you begin work.\n\n### Are crypto grants hard to get? [...] Written by Bex AdeyemiPublished on\n\nHand pinning task cards to a project planning boa Search: Web3 crypto blockchain writing community bounties paid campaigns opportunities",
-      "discoveredAt": "2026-11-30T20:48:11.770892+00:00"
+      "description": "No. Categories include content writing, video, design, animation and research alongside development. Content bounties are the most accessible starting point for people with no crypto background.\n\n### How are bounties paid?\n\nTypically in stablecoins such as USDC or USDT. Some platforms use escrowed smart contracts so the reward is verifiably funded before you begin work.\n\n### Are crypto grants hard to get? [...] Web3 bounties and grants break that loop. You do real work for real projects, get pai Search: Web3 crypto blockchain writing community bounties paid campaigns opportunities",
+      "discoveredAt": "2026-12-02T05:23:27.432915+00:00"
     },
     {
       "id": "tavily-https-layerxlab-medium-com-whats-a-web3-bounty-complete-guide-to-bounties-7c5aa0815f8a",
@@ -422,7 +442,7 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "Organizations publish a smart contract code for developers to review and identify flaws.\n\n### New features\n\nSome web3 bounty programs seek blockchain developers, designers, and UX writers to help them expand blockchain and web3 with new features.\n\n### GitHub Repository Bounties\n\nSome bounty programs compensate researchers for discovering vulnerabilities and submitting solutions to GitHub repositories. [...] ## To sum it up\n\nOrganizations, DAOs, and all sorts of web3 projects promote Web3 bountie Search: Web3 crypto blockchain writing community bounties paid campaigns opportunities",
-      "discoveredAt": "2026-11-30T20:48:11.771697+00:00"
+      "discoveredAt": "2026-12-02T05:23:27.433677+00:00"
     },
     {
       "id": "tavily-https-sujith-agency-web3-bounties",
@@ -442,7 +462,27 @@
       "rewardType": "Opportunity lead — verify payment",
       "screening": "Basic scam-pattern filter passed — still verify employer and terms",
       "description": "You can always swap them for USDC once you receive them anyway, just in case you don’t want to take the risk.\n\n## Types Of Bounties\n\nIf you are thinking becoming a web3 contributor is just all about writing code and finding bugs, then you are wrong.\n\nYes, if you can code, you definitely have an advantage that people from other fields don’t have. And even get paid huge.\n\nDo you know? Polygon paid $2M to Gerhard Wagner as a Bug Bounty for finding the bug that protected the $850M crypto fund. [...] Search: Web3 crypto blockchain writing community bounties paid campaigns opportunities",
-      "discoveredAt": "2026-11-30T20:48:11.772593+00:00"
+      "discoveredAt": "2026-12-02T05:23:27.434536+00:00"
+    },
+    {
+      "id": "tavily-https-thatweb3media-com-10-real-ways-to-earn-crypto-without-investing",
+      "title": "10 Real Ways to Earn Crypto Without Investing - That Web3 Media — Intelligence for the On-Chain World",
+      "company": "thatweb3media.com",
+      "source": "Tavily Web Search",
+      "source_url": "https://tavily.com",
+      "url": "https://thatweb3media.com/10-real-ways-to-earn-crypto-without-investing",
+      "location": "Not specified — check listing",
+      "eligibility": "Not specified — verify Nigeria eligibility",
+      "eligibilityStatus": "Check eligibility",
+      "salary": "",
+      "published": "",
+      "categories": [
+        "Web3"
+      ],
+      "rewardType": "Opportunity lead — verify payment",
+      "screening": "Basic scam-pattern filter passed — still verify employer and terms",
+      "description": "- Community moderators who manage Discord or Telegram channels\n- Writers who publish articles or explainers for the project’s audience\n- Designers or meme creators who make visuals that attract new users\n\nProjects love rewarding these contributions because they directly drive growth and engagement. Many communities run contribution-based bounties where you earn crypto for completing small but valuable tasks.\n\n#### Where to Find Such Communities [...] 1. Bounty Tasks: DAOs often post short-term g Search: Web3 crypto blockchain writing community bounties paid campaigns opportunities",
+      "discoveredAt": "2026-12-02T05:23:27.435076+00:00"
     }
   ]
 }
